@@ -1,0 +1,24 @@
+/* ARTRA — /story (Our Story): the silk hero, four chapters, and the closing line. */
+.st-hero { padding-bottom: 90px; }
+.st-hero h1 { max-width: 15ch; }
+.st-wrap { max-width: 920px; }
+.st-ch { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 0 34px; padding: 64px 0; border-top: 1px solid rgba(212, 180, 103, .22); }
+.st-ch:first-child { border-top: 0; padding-top: 10px; }
+.st-num { font: 400 64px/1 var(--serif); color: var(--gold); opacity: .55; }
+.st-body h2 { font-size: clamp(30px, 3.6vw, 46px); line-height: 1.12; margin: 0 0 22px; }
+.st-body p:not(.eyebrow) { color: var(--beige-3); font-size: 18px; line-height: 1.75; margin: 0 0 18px; max-width: 64ch; }
+.st-link { display: inline-block; margin-top: 8px; color: var(--gold-2); font-size: 13px; letter-spacing: .2em; text-transform: uppercase; border-bottom: 1px solid rgba(212, 180, 103, .5); padding-bottom: 4px; }
+.st-link:hover { color: var(--ivory); }
+html:lang(ar) .st-link, html:lang(fa) .st-link { letter-spacing: 0; font-size: 15px; }
+.st-close { text-align: center; padding: 110px 0; }
+.st-logo { height: 46px; width: auto; margin: 0 auto 30px; display: block; }
+.st-quote { font: 400 clamp(26px, 3.2vw, 40px)/1.35 var(--serif); color: var(--ivory); max-width: 26ch; margin: 0 auto 36px; }
+.st-quote b { color: var(--gold-2); font-weight: 500; letter-spacing: .08em; }
+.st-actions { justify-content: center; }
+html:lang(ar) .st-body p:not(.eyebrow), html:lang(fa) .st-body p:not(.eyebrow) { line-height: 2; }
+@media (max-width: 720px) {
+  .st-ch { grid-template-columns: 1fr; padding: 46px 0; }
+  .st-num { font-size: 44px; margin-bottom: 10px; }
+  .st-body p:not(.eyebrow) { font-size: 16px; }
+  .st-close { padding: 80px 0; }
+}
