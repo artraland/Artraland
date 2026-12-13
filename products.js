@@ -344,43 +344,6 @@ window.ARTRA_PRODUCTS = [
     updated: ""
   },
   {
-    key: "mirror",
-    city: "shiraz",
-    name: { en: "The Hall of Light", fr: "La Salle de Lumière", es: "La Sala de la Luz", ar: "قاعة النور", fa: "تالار نور" },
-    category: { en: "Mirror mosaic", fr: "Mosaïque de miroirs", es: "Mosaico de espejos", ar: "فسيفساء المرايا", fa: "آینه‌کاری" },
-    id: "",
-    photo: "",
-    artist: "",
-    origin: "",
-    history: {
-      en: "Mirror work (ayeneh-kari) sets small hand-cut pieces of mirror into plaster so that a single light is scattered across a room, as in the halls of Persian palaces and shrines.",
-      fr: "L'ayeneh-kari serti de petits éclats de miroir taillés à la main dans le plâtre, pour qu'une seule lumière se disperse dans toute la pièce, comme dans les salles des palais et sanctuaires persans.",
-      es: "El ayeneh-kari engasta pequeñas piezas de espejo cortadas a mano en yeso, para que una sola luz se esparza por toda la sala, como en los salones de los palacios y santuarios persas.",
-      ar: "الآينه كاري يرصّع قطعاً صغيرة من المرايا المقطوعة يدوياً في الجص، لينتشر ضوء واحد في أرجاء القاعة كما في قاعات القصور والأضرحة الفارسية.",
-      fa: "آینه‌کاری تکه‌های کوچک آینهٔ دست‌بریده را در گچ می‌نشاند تا یک نور در سراسر تالار پخش شود، چنان‌که در تالارهای کاخ‌ها و حرم‌های ایرانی."
-    },
-    description: {
-      en: "Hundreds of hand-cut mirror facets set in gilded plaster, each angled a little differently.",
-      fr: "Des centaines de facettes de miroir taillées à la main, serties dans un plâtre doré, chacune inclinée un peu différemment.",
-      es: "Cientos de facetas de espejo cortadas a mano y engastadas en yeso dorado, cada una con un ángulo ligeramente distinto.",
-      ar: "مئات الأوجه من المرايا المقطوعة يدوياً مرصّعة في جص مذهّب، لكلٍّ منها ميل مختلف قليلاً.",
-      fa: "صدها تراش آینهٔ دست‌بریده در گچ طلاکاری‌شده، هر یک با زاویه‌ای اندکی متفاوت."
-    },
-    medium: { en: "Mirror glass on plaster, gilding", fr: "Miroir sur plâtre, dorure", es: "Espejo sobre yeso, dorado", ar: "زجاج مرايا على جص، تذهيب", fa: "آینه روی گچ، طلاکاری" },
-    dimensions: "",
-    packaging: "",
-    additional: "",
-    care: {
-      en: "Hang on a solid wall away from damp. Dust gently with a soft dry brush; do not spray cleaners onto the piece.",
-      fr: "Accrochez sur un mur solide, à l'abri de l'humidité. Dépoussiérez délicatement au pinceau doux et sec ; ne vaporisez aucun nettoyant sur la pièce.",
-      es: "Cuélguelo en una pared firme, lejos de la humedad. Quite el polvo con suavidad con un pincel seco; no rocíe limpiadores sobre la pieza.",
-      ar: "علّقها على جدار متين بعيداً عن الرطوبة. أزل الغبار برفق بفرشاة ناعمة جافة، ولا ترشّ المنظفات على القطعة.",
-      fa: "بر دیواری محکم و دور از رطوبت بیاویزید. با قلم‌موی نرم و خشک به‌آرامی گردگیری کنید؛ پاک‌کننده روی اثر نپاشید."
-    },
-    returns: "",
-    updated: ""
-  },
-  {
     key: "carpet",
     city: "kashan",
     name: { en: "The Throne Rug", fr: "Le Tapis du Trône", es: "La Alfombra del Trono", ar: "سجادة العرش", fa: "قالیچهٔ تخت" },

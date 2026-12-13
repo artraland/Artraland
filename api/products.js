@@ -11,7 +11,8 @@ import { requireUser } from "./_lib/auth.js";
 
 const MAKERS = ["provider", "admin"];
 // Addresses the site's own pieces already use.
-const RESERVED = ["engraved-lidded-vase", "vase", "box", "tray", "lantern", "mirror", "carpet"];
+const RESERVED = ["engraved-lidded-vase", "vase", "box", "tray", "lantern", "mirror", "carpet",
+  "bulbul-and-gul", "golden-khatam-decanter", "golden-khatam-vase"];
 
 // The fields of the ARTRA Product Detail form.
 function clean(d) {
