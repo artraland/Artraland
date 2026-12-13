@@ -154,7 +154,8 @@
     $("#roadCount").textContent = t("road.count", { cities: nCities.toLocaleString(T.lang), crafts: nCrafts.toLocaleString(T.lang) });
 
     var card = $("#roadCard"), chips = $("#roadChips"), picked = null, drawn = false;
-    function render() { R.draw(svg, { highlight: picked, counts: counts, onPick: pick, animate: !reduced && drawn }); }
+    function render() { R.draw(svg, { highlight: picked, counts: counts, onPick: open, animate: !reduced && drawn }); }
+    function open(key) { pick(key); cityView(key); }
 
     var pan = $("#roadPan");
     function pick(key) {
@@ -199,7 +200,7 @@
       b.setAttribute("aria-pressed", "false");
       b.innerHTML = esc(R.name(c.key)) + (counts[c.key] ? '<span class="chip-n">' + esc(counts[c.key].toLocaleString(T.lang)) + "</span>" : "");
       if (counts[c.key]) b.setAttribute("aria-label", R.name(c.key) + ", " + t(counts[c.key] === 1 ? "road.pieces_one" : "road.pieces", { n: counts[c.key].toLocaleString(T.lang) }));
-      b.addEventListener("click", function () { pick(c.key); });
+      b.addEventListener("click", function () { open(c.key); });
       chips.appendChild(b);
     });
 
@@ -214,6 +215,92 @@
     });
     addEventListener("pointerup", function () { drag = null; chips.classList.remove("dragging"); });
     chips.addEventListener("click", function (e) { if (dragged) { e.stopPropagation(); e.preventDefault(); dragged = false; } }, true);
+
+    // ---- A city, told: the page gives way to the city, its name in the top corner, the map faded and drawn close
+    // behind it, a few lines about it, the arts it is known for and our pieces from there. ----
+    var TALES = window.ARTRA_CITY_TALES || {}, UI = window.ARTRA_CITY_UI || {}, I = window.ARTRA_I18N;
+    function say(k) { return I && UI[k] ? I.pick(UI[k]) : ""; }
+    var cv = null, cvKey = null, cvFrom = null, cvAnim = 0;
+    function cityView(key) {
+      var c = R.city(key), tale = TALES[key];
+      if (!c) return;
+      if (!cv) {
+        cv = document.createElement("div");
+        cv.className = "cv"; cv.id = "cityView"; cv.hidden = true;
+        cv.setAttribute("role", "dialog"); cv.setAttribute("aria-modal", "true"); cv.setAttribute("aria-labelledby", "cvName");
+        cv.innerHTML = '<div class="cv-map" aria-hidden="true"><svg></svg></div><div class="cv-shade" aria-hidden="true"></div>' +
+          '<button type="button" class="cv-close"><span aria-hidden="true">×</span><b></b></button>' +
+          '<div class="cv-scroll"><div class="wrap cv-in"><header class="cv-head"><p class="eyebrow cv-region"></p><h2 id="cvName"></h2></header>' +
+          '<div class="cv-body"></div></div></div>';
+        document.body.appendChild(cv);
+        $(".cv-close", cv).addEventListener("click", function () { history.state && history.state.city ? history.back() : closeCity(); });
+        addEventListener("keydown", function (e) { if (e.key === "Escape" && cvKey) $(".cv-close", cv).click(); });
+        addEventListener("popstate", function () { var k = history.state && history.state.city; if (k) cityView(k); else if (cvKey) closeCity(); });
+      }
+      var first = !cvKey;
+      if (first) { cvFrom = document.activeElement; history.pushState({ city: key }, "", "#road-" + key); }
+      else if (!(history.state && history.state.city === key)) history.replaceState({ city: key }, "", "#road-" + key);
+      cvKey = key;
+      $(".cv-close b", cv).textContent = say("back");
+      $(".cv-region", cv).textContent = R.region(key);
+      $("#cvName").textContent = R.name(key);
+      // The faded map behind, drawn close around the city (it sits to the right of the words, below the name).
+      var bg = $(".cv-map svg", cv);
+      R.draw(bg, { highlight: key, counts: counts, onPick: cityView, animate: false });
+      var vw = innerWidth, vh = innerHeight, wide = vw > 900, zw = wide ? 430 : 300, zh = zw * vh / vw;
+      var to = [c.x - zw * (wide ? (document.dir === "rtl" ? .3 : .7) : .5), c.y - zh * (wide ? .52 : .62), zw, zh];
+      var from = first ? [c.x - 600, c.y - 600 * vh / vw, 1200, 1200 * vh / vw] : (bg.getAttribute("data-box") || to.join(" ")).split(" ").map(Number);
+      bg.setAttribute("preserveAspectRatio", "xMidYMid slice");
+      cancelAnimationFrame(cvAnim);
+      var t0 = performance.now(), dur = reduced ? 1 : 1100;
+      (function step(now) {
+        var k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+        var box = from.map(function (f, i) { return f + (to[i] - f) * e; });
+        bg.setAttribute("viewBox", box.join(" ")); bg.setAttribute("data-box", box.join(" "));
+        if (k < 1) cvAnim = requestAnimationFrame(step);
+      })(t0);
+      // The words
+      var arts = tale && tale.arts ? tale.arts : [];
+      var mine = PRODUCTS.filter(function (p) { return p.city === key; });
+      var order = R.cities.map(function (x) { return x.key; }), i = order.indexOf(key);
+      var prev = order[(i - 1 + order.length) % order.length], next = order[(i + 1) % order.length];
+      $(".cv-body", cv).innerHTML =
+        (tale ? '<p class="cv-about">' + esc(I.pick(tale.about)) + "</p>" : "") +
+        (arts.length ? '<h3 class="cv-sub">' + esc(say("known")) + '</h3><ul class="cv-arts">' + arts.map(function (a) {
+          return "<li><b>" + esc(I.pick(a.name)) + "</b><span>" + esc(I.pick(a.note)) + "</span></li>"; }).join("") + "</ul>" : "") +
+        '<h3 class="cv-sub">' + esc(say("ours")) + "</h3>" +
+        (mine.length ? '<div class="cv-pieces">' + mine.map(function (p, j) {
+          return '<a class="cv-piece" href="' + esc(p.url) + '"><span class="cv-pic" data-i="' + j + '"></span><span class="cv-pname">' + esc(p.name) +
+            '</span><span class="cv-pcraft">' + esc(p.category || "") + "</span></a>"; }).join("") + "</div>"
+          : '<p class="cv-none">' + esc(say("none")) + ' <a href="/#commission" class="cv-commission">' + esc(say("commission")) + " →</a></p>") +
+        '<nav class="cv-nav"><button type="button" data-go="' + prev + '"><small>' + esc(say("prev")) + "</small>" + esc(R.name(prev)) + '</button>' +
+        '<button type="button" data-go="' + next + '"><small>' + esc(say("next")) + "</small>" + esc(R.name(next)) + "</button></nav>";
+      mine.forEach(function (p, j) {
+        var box = $('.cv-pic[data-i="' + j + '"]', cv), src = p.cutout || p.photo;
+        if (src) { var im = new Image(); im.src = src; im.alt = ""; im.loading = "lazy"; if (p.cutout) box.classList.add("cut"); box.appendChild(im); }
+        else { var art = ARTRA_ART.make(p.key); if (art) box.appendChild(art); }
+      });
+      $$(".cv-nav button", cv).forEach(function (b) { b.addEventListener("click", function () { pick(b.getAttribute("data-go")); cityView(b.getAttribute("data-go")); }); });
+      $$(".cv-commission", cv).forEach(function (a) { a.addEventListener("click", function () { closeCity(true); }); });
+      $(".cv-scroll", cv).scrollTop = 0;
+      if (first) {
+        cv.hidden = false; document.documentElement.classList.add("cv-open");
+        requestAnimationFrame(function () { cv.classList.add("in"); });
+        $(".cv-close", cv).focus({ preventScroll: true });
+      } else { cv.classList.remove("swap"); void cv.offsetWidth; cv.classList.add("swap"); }
+    }
+    function closeCity(leaving) {
+      if (!cv || !cvKey) return;
+      cvKey = null;
+      if (!leaving && history.state && history.state.city) history.replaceState(null, "", location.pathname + location.search + "#road");
+      cv.classList.remove("in");
+      document.documentElement.classList.remove("cv-open");
+      setTimeout(function () { if (!cvKey) cv.hidden = true; }, reduced ? 0 : 500);
+      if (cvFrom && cvFrom.focus && !leaving) cvFrom.focus({ preventScroll: true });
+    }
+    // An address with #road-<city> opens that city.
+    var fromHash = location.hash.match(/^#road-([a-z]+)$/);
+    if (fromHash && R.city(fromHash[1])) { history.replaceState(null, "", location.pathname + location.search + "#road"); setTimeout(function () { open(fromHash[1]); }, 300); }
 
     render();
     // The route draws itself, and the caravan sets off, when the map comes into view.
