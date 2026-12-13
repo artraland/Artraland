@@ -80,7 +80,7 @@
       p.slug = String(p.slug || p.key || p.id || en || "piece-" + (i + 1)).toLowerCase().replace(/[^a-z0-9]+/g, "-");
       // Text fields may hold one text for every language, or {en, fr, es, ar, fa}: keep the visitor's.
       if (I) ["name", "category", "artist", "origin", "history", "description", "medium", "dimensions", "packaging",
-        "additional", "care", "returns", "updated"].forEach(function (k) { p[k] = I.pick(p[k]); });
+        "additional", "care", "returns", "updated", "artistNote", "materialNote"].forEach(function (k) { p[k] = I.pick(p[k]); });
       // drive.google.com/file/d/<id>/view or ...open?id=<id>; the file must be shared as "Anyone with the link".
       var drive = String(p.photo || "").match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=\w+&)?id=)([\w-]+)/);
       if (drive) p.photo = "https://lh3.googleusercontent.com/d/" + drive[1];

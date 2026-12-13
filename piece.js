@@ -37,8 +37,8 @@
 
   // The piece's art: its cut-out photo when it has one, else its photo (when preferred, or when it has no
   // drawing), else its animated drawing. "scene" asks for the full photo, background and all.
-  function art(preferPhoto, scene) {
-    var src = scene ? p.photo : (p.cutout || ((preferPhoto || !ARTRA_ART.has(p.key)) ? p.photo : ""));
+  function art(preferPhoto, scene, detail) {
+    var src = detail || (scene ? p.photo : (p.cutout || ((preferPhoto || !ARTRA_ART.has(p.key)) ? p.photo : "")));
     if (src) {
       var img = new Image(); img.src = src; img.alt = preferPhoto ? p.name : "";
       img.className = src === p.cutout ? "photo cutout" : "photo";
@@ -47,8 +47,8 @@
     return ARTRA_ART.make(p.key) || document.createElement("div");
   }
   // Put the art in a container, marking photos (framed and feathered) and cut-outs (free-standing).
-  function place(sel, preferPhoto, scene) {
-    var box = $(sel), a = art(preferPhoto, scene), cut = a.classList.contains("cutout");
+  function place(sel, preferPhoto, scene, detail) {
+    var box = $(sel), a = art(preferPhoto, scene, detail), cut = a.classList.contains("cutout");
     box.appendChild(a);
     box.classList.toggle("is-photo", a.tagName === "IMG" && !cut);
     box.classList.toggle("is-cutout", cut);
@@ -62,6 +62,14 @@
   // ---- Hero ----
   $("#pCat").textContent = p.category || "";
   $("#pName").textContent = p.name;
+  // A certified piece: the ARTRA seal beside its craft, above the name, and the link to its public certificate check once it has a number.
+  if (p.certified) {
+    var seal = document.createElement("span");
+    seal.className = "p-cert";
+    seal.innerHTML = '<img src="/brand/logo.webp" alt="ARTRA"><span>' + esc(t("cert.heritage")) + "</span>" +
+      (p.certificate ? '<a href="/verify?no=' + encodeURIComponent(p.certificate) + '">' + esc(t("cert.view")) + " →</a>" : "");
+    $("#pCat").appendChild(seal);
+  }
   $("#pbarName").textContent = p.name;
   place("#heroArt", true);
   if (p.photo && !p.cutout) {
@@ -85,18 +93,18 @@
   var chapters = [];
   if (p.history) chapters.push({ title: t("ch.heritage"), body: "<p>" + esc(p.history) + "</p>" });
   if (p.artist || p.origin) chapters.push({ title: p.artist ? t("ch.artist") : t("ch.origin"),
-    body: (p.artist ? '<p class="big">' + esc(p.artist) + "</p>" : "") + (p.origin ? "<p>" + esc(p.artist ? t("ch.madein", { origin: p.origin }) : p.origin) + "</p>" : "") });
-  if (p.medium) chapters.push({ title: t("ch.material"), body: '<p class="big">' + esc(p.medium) + "</p>" + (p.dimensions ? "<p>" + esc(p.dimensions) + "</p>" : "") });
+    body: (p.artist ? '<p class="big">' + esc(p.artist) + "</p>" : "") + (p.artistNote ? "<p>" + esc(p.artistNote) + "</p>" : "") + (p.origin ? "<p>" + esc(p.artist ? t("ch.madein", { origin: p.origin }) : p.origin) + "</p>" : "") });
+  if (p.medium) chapters.push({ title: t("ch.material"), body: '<p class="big">' + esc(p.medium) + "</p>" + (p.materialNote ? "<p>" + esc(p.materialNote) + "</p>" : "") + (p.dimensions ? "<p>" + esc(p.dimensions) + "</p>" : "") });
   if (!chapters.length) { $("#story").hidden = true; $('[data-needs="story"]').hidden = true; }
   $("#chapters").innerHTML = chapters.map(function (c, i) {
     return '<article class="chapter"><div class="inner"><p class="num">' + ["I", "II", "III", "IV"][i] + "</p><h2>" + c.title + "</h2>" + c.body + "</div></article>";
   }).join("");
   $("#storyDots").innerHTML = chapters.map(function () { return "<span></span>"; }).join("");
-  place("#storyArt", false);
+  place("#storyArt", false, false, p.details && p.details[0]);
   var chapterEls = $$(".chapter"), dotEls = $$("#storyDots span");
 
   // ---- Up close ----
-  place("#closeArt", true, true);
+  place("#closeArt", true, true, p.details && p.details[1]);
   if (p.photo) $("#closeup").classList.add("has-photo");
   $("#closeText").textContent = p.medium
     ? t(p.artist ? "close.artist" : "close.medium", { medium: p.medium, artist: p.artist, more: t("close.more") })

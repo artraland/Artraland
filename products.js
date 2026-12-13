@@ -16,6 +16,9 @@
 //   category     Product Category
 //   id           Product ID
 //   photo        Photo link (a direct link to the high-quality image; replaces the drawing)
+//   details      optional: [the picture beside the story, the close-up] — detail photographs of the piece
+//   certified    true shows the "ARTRA Certified Heritage" seal by the name; certificate: its number (ARX-…)
+//   artistNote   a line about the artist, under their name; materialNote: a paragraph on the material
 //   cutout       optional: the same photo with its background removed (PNG or WebP with transparency); when set,
 //                the pages show it in place of the photo, and keep the full photo for the close-up
 //   artist       Artist
@@ -86,124 +89,219 @@ window.ARTRA_PRODUCTS = [
     updated: ""
   },
   {
-    key: "vase",
-    city: "isfahan",
-    name: { en: "The Sovereign Vase", fr: "Le Vase Souverain", es: "El Jarrón Soberano", ar: "مزهرية السلطان", fa: "گلدان شهریار" },
-    category: { en: "Gilded enamel", fr: "Émail doré", es: "Esmalte dorado", ar: "المينا المذهّبة", fa: "میناکاری" },
-    id: "",
-    photo: "",
-    artist: "",
-    origin: "",
-    history: {
-      en: "Enamelling on copper (minakari) has been practised in Persia for centuries and is centred today in Isfahan. Colours are painted on as ground glass and fixed by firing, layer after layer.",
-      fr: "L'émaillage sur cuivre (minakari) est pratiqué en Perse depuis des siècles et se concentre aujourd'hui à Ispahan. Les couleurs sont posées sous forme de verre broyé et fixées par cuisson, couche après couche.",
-      es: "El esmaltado sobre cobre (minakari) se practica en Persia desde hace siglos y hoy se concentra en Isfahán. Los colores se aplican como vidrio molido y se fijan al fuego, capa tras capa.",
-      ar: "يُمارَس فن المينا على النحاس (ميناكاري) في بلاد فارس منذ قرون، ومركزه اليوم أصفهان. تُرسم الألوان من زجاج مطحون وتُثبَّت بالحرق طبقةً بعد طبقة.",
-      fa: "میناکاری روی مس قرن‌هاست که در ایران رواج دارد و امروز کانونش اصفهان است. رنگ‌ها به‌صورت شیشهٔ ساییده نقاشی و لایه‌به‌لایه در کوره تثبیت می‌شوند."
-    },
-    description: {
-      en: "Raised from a single sheet of copper, fired in enamel several times and banded with burnished gold leaf. The pattern turns all the way round without a seam.",
-      fr: "Formé à partir d'une seule feuille de cuivre, émaillé en plusieurs cuissons et cerclé de feuille d'or brunie. Le motif fait le tour complet sans aucune couture.",
-      es: "Levantado a partir de una sola lámina de cobre, esmaltado en varias cocciones y ceñido con pan de oro bruñido. El motivo da la vuelta completa sin una sola costura.",
-      ar: "شُكّلت من صفيحة نحاس واحدة، وأُحرقت بالمينا مرات عدة وطُوّقت برقائق ذهب مصقولة. يدور النقش حولها كاملاً بلا أي وصلة.",
-      fa: "از یک ورق مس برآمده، چند بار در کورهٔ مینا پخته و با ورق طلای صیقلی کمربند شده است. نقش بی‌هیچ درزی سراسر آن را دور می‌زند."
-    },
-    medium: {
-      en: "Copper, vitreous enamel, gold leaf",
-      fr: "Cuivre, émail vitrifié, feuille d'or",
-      es: "Cobre, esmalte vítreo, pan de oro",
-      ar: "نحاس، مينا زجاجية، رقائق ذهب",
-      fa: "مس، لعاب مینا، ورق طلا"
-    },
-    dimensions: "",
-    packaging: "",
-    additional: "",
-    care: {
-      en: "Dust with a soft dry cloth. Keep away from knocks and sudden changes of temperature; do not use water or polish.",
-      fr: "Dépoussiérez avec un chiffon doux et sec. Protégez des chocs et des brusques changements de température ; n'utilisez ni eau ni produit lustrant.",
-      es: "Quite el polvo con un paño suave y seco. Protéjalo de golpes y cambios bruscos de temperatura; no use agua ni abrillantador.",
-      ar: "أزل الغبار بقطعة قماش ناعمة وجافة. احمها من الصدمات والتغيرات المفاجئة في الحرارة، ولا تستخدم الماء أو مواد التلميع.",
-      fa: "با پارچه‌ای نرم و خشک گردگیری کنید. از ضربه و تغییر ناگهانی دما دور نگه دارید؛ از آب یا جلادهنده استفاده نکنید."
-    },
-    returns: "",
-    updated: ""
-  },
-  {
-    key: "box",
-    city: "shiraz",
-    name: { en: "The Treasury Casket", fr: "Le Coffret du Trésor", es: "El Cofre del Tesoro", ar: "صندوق الخزانة", fa: "صندوقچهٔ خزانه" },
+    // A new piece (it takes the place of the sample enamel vase). Shown from its photograph.
+    key: "",
+    slug: "golden-khatam-decanter",
+    city: "",
+    name: { en: "Golden Khatam Decanter", fr: "Carafe en khatam doré", es: "Jarra de khatam dorado", ar: "تنج خاتم ذهبية", fa: "تنگ خاتم طلایی" },
     category: { en: "Khatam inlay", fr: "Marqueterie khatam", es: "Taracea khatam", ar: "تطعيم الخاتم", fa: "خاتم‌کاری" },
     id: "",
-    photo: "",
-    artist: "",
-    origin: "",
+    photo: "/photos/golden-khatam-decanter.jpg",
+    cutout: "/photos/golden-khatam-decanter-cutout.webp",
+    details: ["", "/photos/golden-khatam-decanter-cutout.webp"],   // the close-up uses the cut-out (the photo has a white background)
+    certified: true,
+    certificate: "",
+    artist: { en: "Master Manouchehr Khadem Mellat", fr: "Maître Manouchehr Khadem Mellat", es: "Maestro Manouchehr Khadem Mellat", ar: "الأستاذ منوشهر خادم‌ملت", fa: "استاد منوچهر خادم ملت" },
+    artistNote: {
+      en: "Recipient of the UNESCO Award of Excellence for Handicrafts, and holder of the Grade 1 Art Certificate from Iran's Ministry of Culture.",
+      fr: "Lauréat du Prix d'excellence de l'UNESCO pour l'artisanat, et titulaire du Certificat d'art de premier degré du ministère iranien de la Culture.",
+      es: "Galardonado con el Premio de Excelencia de la UNESCO para la Artesanía y titular del Certificado de Arte de primer grado del Ministerio de Cultura de Irán.",
+      ar: "حائز على جائزة اليونسكو للتميز في الحرف اليدوية، وحاصل على شهادة الفن من الدرجة الأولى من وزارة الثقافة الإيرانية.",
+      fa: "دارندهٔ نشان مرغوبیت یونسکو برای صنایع دستی و نشان درجهٔ یک هنری از وزارت فرهنگ و ارشاد اسلامی."
+    },
+    origin: { en: "Iran", fr: "Iran", es: "Irán", ar: "إيران", fa: "ایران" },
     history: {
-      en: "Khatam is Persian marquetry: rods of wood, bone and metal are bundled into a star pattern, glued, then sliced into thin sheets and laid onto the object. Shiraz and Isfahan are its best-known centres.",
-      fr: "Le khatam est une marqueterie persane : des baguettes de bois, d'os et de métal sont assemblées en étoile, collées, puis tranchées en fines feuilles posées sur l'objet. Chiraz et Ispahan en sont les centres les plus réputés.",
-      es: "El khatam es la taracea persa: varillas de madera, hueso y metal se agrupan en forma de estrella, se encolan y se cortan en láminas finas que se aplican sobre el objeto. Shiraz e Isfahán son sus centros más conocidos.",
-      ar: "الخاتم كاري فنّ تطعيم فارسي: تُجمع قضبان من الخشب والعظم والمعدن في نقش نجمي وتُلصق، ثم تُقطّع إلى شرائح رقيقة تُكسى بها القطعة. شيراز وأصفهان أشهر مراكزه.",
-      fa: "خاتم‌کاری منبت‌کاری ایرانی است: میله‌هایی از چوب، استخوان و فلز به شکل ستاره کنار هم چسبانده و سپس به ورقه‌های نازک بریده و بر شیء نشانده می‌شوند. شیراز و اصفهان نامدارترین کانون‌های آن‌اند."
+      en: "This magnificent decanter is a breathtaking example of khatamkari, the ancient Persian art of marquetry, brought to life by the esteemed Master Manouchehr Khadem Mellat. A recipient of the UNESCO Award of Excellence for Handicrafts and holder of the Grade 1 Art Certificate from Iran's Ministry of Culture, his work represents the pinnacle of this intricate art. More than a functional or decorative object, it is a testament to centuries of Persian craftsmanship, and a rare addition to any collection that seeks elegance, historical depth and the assurance of a master's hand.",
+      fr: "Cette magnifique carafe est un exemple saisissant de khatamkari, l'art ancien de la marqueterie persane, porté à la vie par le maître Manouchehr Khadem Mellat. Lauréat du Prix d'excellence de l'UNESCO pour l'artisanat et titulaire du Certificat d'art de premier degré du ministère iranien de la Culture, il incarne le sommet de cet art minutieux. Plus qu'un objet utile ou décoratif, elle témoigne de siècles de savoir-faire persan, et rejoint rarement une collection : celle qui cherche l'élégance, la profondeur historique et l'assurance de la main d'un maître.",
+      es: "Esta magnífica jarra es un ejemplo deslumbrante del khatamkari, el antiguo arte persa de la taracea, al que da vida el maestro Manouchehr Khadem Mellat. Galardonado con el Premio de Excelencia de la UNESCO para la Artesanía y titular del Certificado de Arte de primer grado del Ministerio de Cultura de Irán, su obra representa la cumbre de este arte minucioso. Más que un objeto útil o decorativo, es un testimonio de siglos de oficio persa y una incorporación excepcional para toda colección que busque elegancia, profundidad histórica y la garantía de la mano de un maestro.",
+      ar: "يُعد هذا التَنج (إبريق) الخاتم الذهبي الرائع مثالًا آسرًا لفن «خاتم كاري»، وهو فن الترصيع الفارسي العريق، والذي أحياه الأستاذ الموقر منوشهر خادم‌ملت. بصفته حائزًا على جائزة اليونسكو المرموقة للتميز في الحرف اليدوية وحاملًا لشهادة الفن من الدرجة الأولى من وزارة الثقافة الإيرانية، يمثل عمله ذروة هذا الفن المعقد. هذا الإبريق أكثر من مجرد قطعة وظيفية أو زخرفية؛ إنه شهادة عميقة على قرون من الحرفية الفارسية، وإضافة لا تقدر بثمن لأي مجموعة تسعى للأناقة والعمق التاريخي والضمان الفريد للمسة الأستاذ.",
+      fa: "این تنگ باشکوه نمونه‌ای خیره‌کننده از خاتم‌کاری، هنر کهن منبت‌کاری ایرانی، است که به دست استاد منوچهر خادم ملت جان گرفته است. آثار او، دارندهٔ نشان مرغوبیت یونسکو و نشان درجهٔ یک هنری، اوج این هنر ظریف را نشان می‌دهد. این تنگ چیزی فراتر از یک شیء کاربردی یا تزئینی است؛ گواهی است بر قرن‌ها هنر دست ایرانی و گنجینه‌ای برای هر مجموعه‌ای که در پی ظرافت، ژرفای تاریخی و اطمینان از دست یک استاد است."
     },
     description: {
-      en: "A casket covered in khatam stars, banded and fitted in gold-toned brass. Lift the lid and the lining glows like a lamp.",
-      fr: "Un coffret couvert d'étoiles de khatam, cerclé et monté de laiton doré. Soulevez le couvercle : la doublure s'illumine comme une lampe.",
-      es: "Un cofre cubierto de estrellas de khatam, ribeteado y montado en latón dorado. Al levantar la tapa, el forro brilla como una lámpara.",
-      ar: "صندوق تكسوه نجوم الخاتم، مطوّق ومركّب بالنحاس الذهبي. ارفع الغطاء فتتوهج بطانته كالمصباح.",
-      fa: "صندوقچه‌ای پوشیده از ستاره‌های خاتم، با کمربند و یراق برنجی طلایی. در را که بردارید، آسترش چون چراغ می‌درخشد."
+      en: "A decanter clothed in golden khatam: thousands of hand-laid triangles, hexagons and stars of fine brass wire over thick copper, catching the light at every turn.",
+      fr: "Une carafe vêtue de khatam doré : des milliers de triangles, d'hexagones et d'étoiles de fin fil de laiton posés à la main sur un cuivre épais, qui accrochent la lumière à chaque mouvement.",
+      es: "Una jarra vestida de khatam dorado: miles de triángulos, hexágonos y estrellas de fino hilo de latón colocados a mano sobre cobre grueso, que atrapan la luz a cada giro.",
+      ar: "تنج يكتسي بالخاتم الذهبي: آلاف المثلثات والسداسيات والنجوم من أسلاك النحاس الأصفر الدقيقة، مرصعة يدويًا على نحاس سميك، تلتقط الضوء مع كل حركة.",
+      fa: "تنگی در جامهٔ خاتم طلایی: هزاران مثلث، شش‌ضلعی و ستاره از سیم‌های ظریف برنج که با دست بر مس ضخیم نشانده شده و در هر چرخش نور را بازمی‌تاباند."
     },
     medium: {
-      en: "Wood, bone, brass (khatam)",
-      fr: "Bois, os, laiton (khatam)",
-      es: "Madera, hueso, latón (khatam)",
-      ar: "خشب، عظم، نحاس أصفر (خاتم)",
-      fa: "چوب، استخوان، برنج (خاتم)"
+      en: "Khatam with a high proportion of brass wire, on thick copper",
+      fr: "Khatam riche en fil de laiton, sur cuivre épais",
+      es: "Khatam con alta proporción de hilo de latón, sobre cobre grueso",
+      ar: "خاتم بنسبة عالية من أسلاك النحاس الأصفر على نحاس سميك",
+      fa: "خاتم با میزان بالای سیم برنج بر زیرساخت مس ضخیم"
     },
-    dimensions: "",
+    materialNote: {
+      en: "Its luminous golden khatam is made by working a high proportion of fine brass wire into a complex geometric mosaic. The thick copper body gives it a stable, lasting foundation. Each minute triangle, hexagon and star, inlaid by hand, adds to an optical effect that plays with the light.",
+      fr: "Son khatam doré et lumineux naît d'une forte proportion de fin fil de laiton intégrée à une mosaïque géométrique complexe. Le corps en cuivre épais lui donne une base stable et durable. Chaque minuscule triangle, hexagone et étoile, incrusté à la main, nourrit un effet optique qui joue avec la lumière.",
+      es: "Su luminoso khatam dorado nace de una alta proporción de fino hilo de latón integrada en un complejo mosaico geométrico. El cuerpo de cobre grueso le da una base estable y duradera. Cada diminuto triángulo, hexágono y estrella, incrustado a mano, suma a un efecto óptico que juega con la luz.",
+      ar: "يُصنع نمط الخاتم الذهبي المضيء بدمج نسبة عالية من أسلاك النحاس الأصفر الدقيقة في فسيفساء هندسية معقدة. وتوفر قاعدة النحاس السميكة أساسًا مستقرًا ومتينًا يضمن طول عمر هذا الفن الدقيق. كل مثلث صغير وسداسي ونجمة، مرصعة يدويًا، تساهم في تأثير بصري ساحر يتلاعب بالضوء.",
+      fa: "خاتم طلایی و درخشان آن از به‌کارگیری میزان بالای سیم‌های ظریف برنج در موزاییکی هندسی و پیچیده پدید آمده است. زیرساخت مس ضخیم پایه‌ای استوار و ماندگار برای این هنر ظریف فراهم می‌کند. هر مثلث، شش‌ضلعی و ستارهٔ ریز که با دست نشانده شده، جلوه‌ای چشم‌نواز می‌آفریند که با نور بازی می‌کند."
+    },
+    dimensions: {
+      en: "Height 55 cm (21.7 in) · diameter 21 cm (8.3 in)",
+      fr: "Hauteur 55 cm · diamètre 21 cm",
+      es: "Altura 55 cm · diámetro 21 cm",
+      ar: "الارتفاع 55 سم · القطر 21 سم",
+      fa: "ارتفاع ۵۵ سانتی‌متر · قطر ۲۱ سانتی‌متر"
+    },
     packaging: "",
-    additional: "",
+    additional: {
+      en: "Design motif: golden khatam pattern, geometric and stellar.\nProvenance: fully documented and verified by ARTRA.",
+      fr: "Motif : khatam doré, géométrique et étoilé.\nProvenance : entièrement documentée et vérifiée par ARTRA.",
+      es: "Motivo: khatam dorado, geométrico y estrellado.\nProcedencia: totalmente documentada y verificada por ARTRA.",
+      ar: "الزخرفة: نمط الخاتم الذهبي (هندسي ونجومي).\nالمصدر والأصالة: موثق بالكامل ومعتمد من ARTRA.",
+      fa: "نقش: خاتم طلایی، هندسی و ستاره‌ای.\nاصالت: به‌طور کامل مستند و تأییدشده از سوی آرترا."
+    },
     care: {
-      en: "Keep out of direct sun and away from heaters and damp. Dust with a soft brush; never soak or use solvents.",
-      fr: "Tenez à l'abri du soleil direct, des radiateurs et de l'humidité. Dépoussiérez au pinceau doux ; ne mouillez jamais et n'utilisez pas de solvants.",
-      es: "Manténgalo lejos del sol directo, de la calefacción y de la humedad. Quite el polvo con un pincel suave; nunca lo moje ni use disolventes.",
-      ar: "أبعده عن أشعة الشمس المباشرة والمدافئ والرطوبة. أزل الغبار بفرشاة ناعمة، ولا تنقعه أبداً ولا تستخدم المذيبات.",
-      fa: "از آفتاب مستقیم، بخاری و رطوبت دور نگه دارید. با قلم‌موی نرم گردگیری کنید؛ هرگز خیس نکنید و حلّال به کار نبرید."
+      en: "Keep out of direct sun and away from heaters and damp. Dust with a soft brush or a dry cloth; never wash it or use polish or solvents.",
+      fr: "Tenez à l'abri du soleil direct, des radiateurs et de l'humidité. Dépoussiérez au pinceau doux ou au chiffon sec ; ne la lavez jamais et n'utilisez ni produit lustrant ni solvant.",
+      es: "Manténgala lejos del sol directo, de la calefacción y de la humedad. Quite el polvo con un pincel suave o un paño seco; nunca la lave ni use abrillantadores o disolventes.",
+      ar: "أبعده عن أشعة الشمس المباشرة والمدافئ والرطوبة. أزل الغبار بفرشاة ناعمة أو قطعة قماش جافة، ولا تغسله أبدًا ولا تستخدم مواد التلميع أو المذيبات.",
+      fa: "از آفتاب مستقیم، بخاری و رطوبت دور نگه دارید. با قلم‌موی نرم یا پارچهٔ خشک گردگیری کنید؛ هرگز نشویید و از براق‌کننده یا حلّال استفاده نکنید."
     },
     returns: "",
     updated: ""
   },
   {
-    key: "tray",
+    // A new piece (it takes the place of the sample khatam casket). Shown from its photographs.
+    key: "",
+    slug: "bulbul-and-gul",
     city: "isfahan",
-    name: { en: "The Court Tray", fr: "Le Plateau de la Cour", es: "La Bandeja de la Corte", ar: "صينية البلاط", fa: "سینی دربار" },
-    category: { en: "Engraved brass", fr: "Laiton gravé", es: "Latón grabado", ar: "النحاس المنقوش", fa: "قلم‌زنی روی برنج" },
+    name: { en: "Bulbul & Gul", fr: "Bulbul & Gul", es: "Bulbul & Gul", ar: "بلبل و گل", fa: "بلبل و گل" },
+    category: { en: "Lacquer painting", fr: "Peinture laquée", es: "Pintura lacada", ar: "الرسم اللكري", fa: "نقاشی لاکی" },
     id: "",
-    photo: "",
-    artist: "",
-    origin: "",
+    photo: "/photos/bulbul-and-gul.jpg",
+    // details: [the picture beside the story, the close-up]
+    details: ["/photos/bulbul-and-gul-iris.jpg", "/photos/bulbul-and-gul-birds.jpg"],
+    certified: true,        // shows the "ARTRA Certified Heritage" seal by the name
+    certificate: "",        // its certificate number (ARX-…), once issued: adds a link to the public check
+    artist: { en: "Master Jalil Jokar", fr: "Maître Jalil Jokar", es: "Maestro Jalil Jokar", ar: "الأستاذ جليل جوكار", fa: "استاد جلیل جوکار" },
+    artistNote: {
+      en: "Faculty member, Art University of Isfahan. Grade 1 Art Certificate from Iran's Ministry of Culture; International Award for Creativity and Innovation in Islamic Art (IRCICA, 2015).",
+      fr: "Enseignant à l'Université d'art d'Ispahan. Certificat d'art de premier degré du ministère iranien de la Culture ; Prix international de la créativité et de l'innovation dans l'art islamique (IRCICA, 2015).",
+      es: "Profesor de la Universidad de Arte de Isfahán. Certificado de Arte de primer grado del Ministerio de Cultura de Irán; Premio Internacional a la Creatividad y la Innovación en el Arte Islámico (IRCICA, 2015).",
+      ar: "عضو هيئة التدريس في جامعة الفن في أصفهان. حائز على شهادة الفن من الدرجة الأولى من وزارة الثقافة الإيرانية، والجائزة الدولية للإبداع والابتكار في الفن الإسلامي (إرسيكا، 2015).",
+      fa: "عضو هیئت علمی دانشگاه هنر اصفهان. دارای نشان درجهٔ یک هنری از وزارت فرهنگ و ارشاد اسلامی و جایزهٔ بین‌المللی خلاقیت و نوآوری در هنر اسلامی (ایرسیکا، ۲۰۱۵)."
+    },
+    origin: { en: "Isfahan, Iran", fr: "Ispahan, Iran", es: "Isfahán, Irán", ar: "أصفهان، إيران", fa: "اصفهان، ایران" },
     history: {
-      en: "Ghalamzani is the engraving of metal with a small hammer and steel chisels, a craft long associated with the bazaars of Isfahan.",
-      fr: "Le ghalamzani est la gravure du métal au petit marteau et aux ciselets d'acier, un art longtemps associé aux bazars d'Ispahan.",
-      es: "El ghalamzani es el grabado del metal con un pequeño martillo y cinceles de acero, un oficio unido desde hace siglos a los bazares de Isfahán.",
-      ar: "القلم زني هو نقش المعدن بمطرقة صغيرة وأزاميل فولاذية، وهي حرفة ارتبطت طويلاً بأسواق أصفهان.",
-      fa: "قلم‌زنی، کندن نقش بر فلز با چکشی کوچک و قلم‌های فولادی است؛ هنری که دیرزمانی با بازارهای اصفهان پیوند داشته است."
+      en: "Inspired by a ghazal from Rumi's Divan of Shams Tabrizi, whose central verse reads \"Look at the flower within the nightingale's soul, and from the flower, gaze upon the Universal Intellect\", this piece is a deep dive into mystical symbolism. The iris, painted in curves that echo the eternal boteh jegheh of the background, first catches the eye. Look closer at its petals and leaves, and tiny nightingales appear, singing and soaring. It tells of an eternal love: the nightingale, consumed by its passion for the flower, gives its life, and the flower blooms from its essence, carrying the nightingale's spirit in an unending cycle of life. The signature, \"Hu al-Jalil '95\", follows a Safavid tradition in which artists humbly presented themselves as mere conduits of divine creation.",
+      fr: "Inspirée d'un ghazal du Divân de Shams de Tabriz de Rûmî, dont le vers central dit « Regarde la fleur dans l'âme du rossignol, et de la fleur, contemple l'Intellect universel », cette œuvre plonge au cœur du symbolisme mystique. L'iris, peint en courbes qui répondent au boteh jegheh éternel du fond, attire d'abord le regard. Approchez-vous de ses pétales et de ses feuilles : de minuscules rossignols apparaissent, chantant et s'envolant. Elle raconte un amour éternel : le rossignol, consumé par sa passion pour la fleur, donne sa vie, et la fleur éclot de son essence, portant l'âme du rossignol dans un cycle de vie sans fin. La signature, « Hu al-Jalil 95 », suit une tradition safavide où l'artiste se présentait humblement comme un simple instrument de la création divine.",
+      es: "Inspirada en un gazal del Diván de Shams de Tabriz de Rumi, cuyo verso central dice «Mira la flor en el alma del ruiseñor, y desde la flor, contempla el Intelecto universal», esta obra es una inmersión en el simbolismo místico. El lirio, pintado con curvas que responden al eterno boteh jegheh del fondo, atrapa primero la mirada. Al acercarse a sus pétalos y hojas, aparecen diminutos ruiseñores que cantan y vuelan. Narra un amor eterno: el ruiseñor, consumido por su pasión por la flor, entrega su vida, y la flor brota de su esencia, llevando el espíritu del ruiseñor en un ciclo de vida sin fin. La firma, «Hu al-Jalil 95», sigue una tradición safávida en la que los artistas se presentaban con humildad como simples instrumentos de la creación divina.",
+      ar: "مستوحاة من غزل من ديوان شمس تبريزي لجلال الدين الرومي، مع البيت المركزي: «انظر إلى الزهرة في روح البلبل، ومن الزهرة، انظر إلى العقل الكلي»، تُعد هذه القطعة غوصًا عميقًا في الرمزية الصوفية. تلتقط زهرة السوسن، المرسومة بمنحنيات متناغمة تعكس «بته جقه» الأبدية في الخلفية، عين المشاهد في البداية. ومع ذلك، عند الفحص الدقيق للبتلات والأوراق، تُكشف عن بلابل صغيرة تحلق وتغني. يروي هذا المشهد البصري الحب الأبدي حيث يستهلك البلبل شغفه بالزهرة، فيُضحي بحياته، لتزهر الزهرة من جوهره، وتجسد روح البلبل في دورة حياة لا تنتهي. يلتزم التوقيع، «هو الجليل ٩٥»، بتقليد صفوي حيث قدم الفنانون أنفسهم بتواضع كمجرد قنوات للإبداع الإلهي.",
+      fa: "این اثر، برگرفته از غزلی از دیوان شمس مولانا، سفری است به ژرفای نمادهای عرفانی. نخست زنبق، که با منحنی‌هایی هم‌آهنگ با بتهٔ جقهٔ جاودانِ زمینه نقش شده، چشم را می‌گیرد. اما با نگاهی نزدیک‌تر به گلبرگ‌ها و برگ‌ها، بلبل‌هایی کوچک پدیدار می‌شوند که می‌خوانند و پرواز می‌کنند. این تصویر روایت عشقی جاودانه است: بلبل، سوخته از شوق گل، جان می‌بازد و گل از جوهر او می‌شکفد و روح بلبل را در چرخه‌ای بی‌پایان از زندگی در خود دارد. رقم «هو الجلیل ۹۵» پیرو سنتی صفوی است که در آن هنرمند فروتنانه خود را تنها واسطهٔ آفرینش الهی می‌دانست."
     },
     description: {
-      en: "A round tray chased ring within ring with leaves and stars, until the brass catches light like water.",
-      fr: "Un plateau rond ciselé d'anneaux concentriques de feuilles et d'étoiles, jusqu'à ce que le laiton accroche la lumière comme l'eau.",
-      es: "Una bandeja redonda cincelada anillo tras anillo con hojas y estrellas, hasta que el latón atrapa la luz como el agua.",
-      ar: "صينية مستديرة نُقشت حلقةً داخل حلقة بالأوراق والنجوم، حتى يلتقط النحاسُ الضوءَ كالماء.",
-      fa: "سینی گردی که حلقه در حلقه با برگ و ستاره قلم‌زنی شده، تا برنج نور را چون آب بگیرد."
+      en: "An iris painted in lacquer on a Yazd termeh, after a verse of Rumi: \"Look at the flower within the nightingale's soul.\" Come closer, and tiny nightingales sing among its petals and leaves.",
+      fr: "Un iris peint à la laque sur un termeh de Yazd, d'après un vers de Rûmî : « Regarde la fleur dans l'âme du rossignol. » Approchez-vous : de minuscules rossignols chantent parmi ses pétales et ses feuilles.",
+      es: "Un lirio pintado en laca sobre un termeh de Yazd, a partir de un verso de Rumi: «Mira la flor en el alma del ruiseñor». Acérquese: diminutos ruiseñores cantan entre sus pétalos y hojas.",
+      ar: "زهرة سوسن مرسومة بفن اللكر على قماش ترمة من يزد، مستوحاة من بيت للرومي: «انظر إلى الزهرة في روح البلبل». اقترب، فبين بتلاتها وأوراقها بلابل صغيرة تغني.",
+      fa: "زنبقی به نقاشی لاکی بر ترمهٔ یزد، برگرفته از غزلی از مولانا. نزدیک‌تر بیایید: در میان گلبرگ‌ها و برگ‌هایش بلبل‌هایی کوچک آواز می‌خوانند."
     },
-    medium: { en: "Hand-engraved brass", fr: "Laiton gravé à la main", es: "Latón grabado a mano", ar: "نحاس أصفر منقوش يدوياً", fa: "برنج قلم‌زنی‌شده با دست" },
+    medium: {
+      en: "Hand-made mineral pigments on an 8 mm lacquer termeh canvas",
+      fr: "Pigments minéraux faits main sur une toile de termeh laquée de 8 mm",
+      es: "Pigmentos minerales hechos a mano sobre un lienzo de termeh lacado de 8 mm",
+      ar: "أصباغ معدنية يدوية الصنع على قماش ترمة لكري سميك 8 مم",
+      fa: "رنگدانه‌های معدنی دست‌ساز روی بوم ترمهٔ لاکی ۸ میلی‌متری"
+    },
+    materialNote: {
+      en: "The piece is painted on an 8 mm lacquer termeh canvas, an invention of Master Jokar himself. It is made with authentic Hashemi termeh from Yazd, woven with the ancient boteh jegheh, a motif of eternity, and prepared by new methods that keep it from yellowing or cracking, so that with proper care it lasts for generations. Following Safavid principles, the master makes every pigment by hand from natural minerals, both opaque and translucent, for colours that stay vivid.",
+      fr: "L'œuvre est peinte sur une toile de termeh laquée de 8 mm, une invention du maître Jokar lui-même. Elle est faite d'un authentique termeh Hashemi de Yazd, tissé du très ancien boteh jegheh, motif d'éternité, et préparée selon de nouvelles méthodes qui l'empêchent de jaunir ou de se fendiller : bien entretenue, elle traverse les générations. Fidèle aux principes safavides, le maître fabrique chaque pigment à la main à partir de minéraux naturels, opaques comme translucides, pour des couleurs qui restent vives.",
+      es: "La obra está pintada sobre un lienzo de termeh lacado de 8 mm, una invención del propio maestro Jokar. Está hecho con auténtico termeh Hashemi de Yazd, tejido con el antiguo boteh jegheh, motivo de eternidad, y preparado con nuevos métodos que evitan que amarillee o se agriete, de modo que, bien cuidado, perdura por generaciones. Fiel a los principios safávidas, el maestro elabora a mano cada pigmento a partir de minerales naturales, opacos y translúcidos, para colores que se mantienen vivos.",
+      ar: "رُسمت هذه اللوحة على قماش ترمة لكري سميك 8 مم، وهو ابتكار أصيل للأستاذ جوكار نفسه. صُنع من قماش الترمة الهاشمي الأصيل من يزد، الذي يتميز بزخرفة «بته جقه» القديمة الرامزة إلى الخلود، ويُعدّ بطرق جديدة تضمن عدم اصفراره أو تشققه مع مرور الوقت، مما يضمن طول عمره الاستثنائي مع العناية الصحيحة. ويلتزم الأستاذ جوكار بمبادئ العصر الصفوي في إعداد المواد، فيصنع جميع الأصباغ يدويًا من المعادن الطبيعية، المعتمة منها والشفافة، لألوان نابضة بالحياة ودائمة.",
+      fa: "این اثر بر بوم ترمهٔ لاکی ۸ میلی‌متری نقش شده که ابداع خود استاد جوکار است. این بوم از ترمهٔ هاشمی اصیل یزد با نقش کهن بتهٔ جقه، نماد جاودانگی، ساخته و با روش‌هایی نو آماده می‌شود که از زرد شدن و ترک خوردن آن جلوگیری می‌کند؛ پس با نگهداری درست، نسل‌ها پایدار می‌ماند. استاد به پیروی از اصول دورهٔ صفوی همهٔ رنگدانه‌ها را، چه مات و چه شفاف، با دست از مواد معدنی طبیعی می‌سازد تا رنگ‌ها همیشه زنده بمانند."
+    },
     dimensions: "",
     packaging: "",
-    additional: "",
+    additional: {
+      en: "Signature: \"Hu al-Jalil '95\" (The Majestic One, '95), a traditional Persian calligraphic signature.\nCollections: Master Jokar's works are held in the National Museum of Armenia, the Treasury of Iran's Academy of Arts, and private collections in Norway, Germany and the USA.\nProvenance: fully documented and verified by ARTRA.",
+      fr: "Signature : « Hu al-Jalil 95 » (Le Majestueux, 95), une signature calligraphique persane traditionnelle.\nCollections : les œuvres du maître Jokar se trouvent au Musée national d'Arménie, au Trésor de l'Académie des arts d'Iran et dans des collections privées en Norvège, en Allemagne et aux États-Unis.\nProvenance : entièrement documentée et vérifiée par ARTRA.",
+      es: "Firma: «Hu al-Jalil 95» (El Majestuoso, 95), una firma caligráfica persa tradicional.\nColecciones: las obras del maestro Jokar se encuentran en el Museo Nacional de Armenia, el Tesoro de la Academia de las Artes de Irán y colecciones privadas en Noruega, Alemania y Estados Unidos.\nProcedencia: totalmente documentada y verificada por ARTRA.",
+      ar: "التوقيع: «هو الجليل ٩٥» (العظيم، ٩٥) – توقيع خطي فارسي تقليدي.\nالمجموعات: تزين أعمال الأستاذ جوكار المتحف الوطني لأرمينيا، وخزانة أكاديمية الفنون الإيرانية، ومجموعات خاصة في النرويج وألمانيا والولايات المتحدة الأمريكية.\nالمصدر والأصالة: موثق بالكامل ومعتمد من ARTRA.",
+      fa: "رقم: «هو الجلیل ۹۵»، رقمی خوشنویسانه به سنت ایرانی.\nمجموعه‌ها: آثار استاد جوکار در موزهٔ ملی ارمنستان، خزانهٔ فرهنگستان هنر ایران و مجموعه‌های خصوصی در نروژ، آلمان و آمریکا نگهداری می‌شود.\nاصالت: به‌طور کامل مستند و تأییدشده از سوی آرترا."
+    },
     care: {
-      en: "Wipe with a soft dry cloth. Avoid abrasive polish, which wears down the engraving.",
-      fr: "Essuyez avec un chiffon doux et sec. Évitez les produits abrasifs, qui usent la gravure.",
-      es: "Límpiela con un paño suave y seco. Evite los productos abrasivos, que desgastan el grabado.",
-      ar: "امسحها بقطعة قماش ناعمة وجافة. تجنّب مواد التلميع الكاشطة التي تُبلي النقش.",
-      fa: "با پارچه‌ای نرم و خشک پاک کنید. از جلادهندهٔ ساینده بپرهیزید، چون قلم‌زنی را می‌ساید."
+      en: "Keep out of direct sun and away from heaters and damp. Dust the frame and glass with a soft, dry cloth; never use water or solvents on the painting.",
+      fr: "Tenez à l'abri du soleil direct, des radiateurs et de l'humidité. Dépoussiérez le cadre et le verre avec un chiffon doux et sec ; n'utilisez jamais d'eau ni de solvant sur la peinture.",
+      es: "Manténgala lejos del sol directo, de la calefacción y de la humedad. Quite el polvo del marco y el cristal con un paño suave y seco; nunca use agua ni disolventes sobre la pintura.",
+      ar: "أبعدها عن أشعة الشمس المباشرة والمدافئ والرطوبة. أزل الغبار عن الإطار والزجاج بقطعة قماش ناعمة وجافة، ولا تستخدم الماء أو المذيبات على اللوحة أبدًا.",
+      fa: "از آفتاب مستقیم، بخاری و رطوبت دور نگه دارید. قاب و شیشه را با پارچهٔ نرم و خشک گردگیری کنید؛ هرگز آب یا حلّال روی نقاشی به کار نبرید."
+    },
+    returns: "",
+    updated: ""
+  },
+  {
+    // A new piece (it takes the place of the sample brass tray). Shown from its photograph.
+    key: "",
+    slug: "golden-khatam-vase",
+    city: "",
+    name: { en: "Golden Khatam Vase", fr: "Vase en khatam doré", es: "Jarrón de khatam dorado", ar: "مزهرية خاتم ذهبية", fa: "گلدان خاتم طلایی" },
+    category: { en: "Khatam inlay", fr: "Marqueterie khatam", es: "Taracea khatam", ar: "تطعيم الخاتم", fa: "خاتم‌کاری" },
+    id: "",
+    photo: "/photos/golden-khatam-vase.jpg",
+    cutout: "/photos/golden-khatam-vase-cutout.webp",
+    certified: true,
+    certificate: "",
+    artist: { en: "Master Manouchehr Khadem Mellat", fr: "Maître Manouchehr Khadem Mellat", es: "Maestro Manouchehr Khadem Mellat", ar: "الأستاذ منوشهر خادم‌ملت", fa: "استاد منوچهر خادم ملت" },
+    artistNote: {
+      en: "Recipient of the UNESCO Award of Excellence for Handicrafts, and holder of the Grade 1 Art Certificate from Iran's Ministry of Culture.",
+      fr: "Lauréat du Prix d'excellence de l'UNESCO pour l'artisanat, et titulaire du Certificat d'art de premier degré du ministère iranien de la Culture.",
+      es: "Galardonado con el Premio de Excelencia de la UNESCO para la Artesanía y titular del Certificado de Arte de primer grado del Ministerio de Cultura de Irán.",
+      ar: "حائز على جائزة اليونسكو للتميز في الحرف اليدوية، وحاصل على شهادة الفن من الدرجة الأولى من وزارة الثقافة الإيرانية.",
+      fa: "دارندهٔ نشان مرغوبیت یونسکو برای صنایع دستی و نشان درجهٔ یک هنری از وزارت فرهنگ و ارشاد اسلامی."
+    },
+    origin: { en: "Iran", fr: "Iran", es: "Irán", ar: "إيران", fa: "ایران" },
+    history: {
+      en: "This exquisite vase is a stunning example of khatamkari, the ancient Persian art of marquetry, brought to life by the renowned Master Manouchehr Khadem Mellat. A recipient of the UNESCO Award of Excellence for Handicrafts and holder of the Grade 1 Art Certificate from Iran's Ministry of Culture, his work represents the pinnacle of this intricate art. More than a decorative object, it is a labour of profound skill, precision and artistic heritage, reflecting centuries of Persian craftsmanship, and a rare addition to any collection that seeks elegance, historical depth and the assurance of a master's hand.",
+      fr: "Ce vase raffiné est un exemple saisissant de khatamkari, l'art ancien de la marqueterie persane, porté à la vie par le célèbre maître Manouchehr Khadem Mellat. Lauréat du Prix d'excellence de l'UNESCO pour l'artisanat et titulaire du Certificat d'art de premier degré du ministère iranien de la Culture, il incarne le sommet de cet art minutieux. Plus qu'un objet décoratif, c'est une œuvre d'un savoir-faire, d'une précision et d'un héritage profonds, reflet de siècles d'artisanat persan, qui rejoint rarement une collection : celle qui cherche l'élégance, la profondeur historique et l'assurance de la main d'un maître.",
+      es: "Este exquisito jarrón es un ejemplo deslumbrante del khatamkari, el antiguo arte persa de la taracea, al que da vida el reconocido maestro Manouchehr Khadem Mellat. Galardonado con el Premio de Excelencia de la UNESCO para la Artesanía y titular del Certificado de Arte de primer grado del Ministerio de Cultura de Irán, su obra representa la cumbre de este arte minucioso. Más que un objeto decorativo, es una obra de profunda destreza, precisión y herencia artística, reflejo de siglos de oficio persa, y una incorporación excepcional para toda colección que busque elegancia, profundidad histórica y la garantía de la mano de un maestro.",
+      ar: "تُعد مزهرية الخاتم الذهبية الرائعة هذه مثالًا مذهلًا على فن «خاتم كاري»، وهو فن الترصيع الفارسي العريق، أحياه الأستاذ منوشهر خادم ملت. بصفته حائزًا على جائزة اليونسكو المرموقة للتميز في الحرف اليدوية وحاملًا لشهادة الفن من الدرجة الأولى من وزارة الثقافة الإيرانية، يمثل عمله ذروة هذا الفن المعقد. هذه المزهرية ليست مجرد قطعة زخرفية؛ إنها عمل من المهارة العميقة والدقة والتراث الفني، يعكس قرونًا من الحرفية الفارسية، مما يجعلها إضافة لا تقدر بثمن لأي مجموعة تسعى للأناقة والعمق التاريخي وضمان لمسة الأستاذ.",
+      fa: "این گلدان نفیس نمونه‌ای درخشان از خاتم‌کاری، هنر کهن منبت‌کاری ایرانی، است که به دست استاد نامدار منوچهر خادم ملت جان گرفته است. آثار او، دارندهٔ نشان مرغوبیت یونسکو و نشان درجهٔ یک هنری، اوج این هنر ظریف را نشان می‌دهد. این گلدان تنها یک شیء تزئینی نیست؛ حاصل مهارت، دقت و میراث هنری ژرفی است که بازتاب قرن‌ها هنر دست ایرانی است و گنجینه‌ای برای هر مجموعه‌ای که در پی ظرافت، ژرفای تاریخی و اطمینان از دست یک استاد است."
+    },
+    description: {
+      en: "A full-bodied vase in golden khatam, a six-pointed star of inlaid stars at its heart: thousands of hand-laid triangles, hexagons and stars of fine brass wire over thick copper, catching the light.",
+      fr: "Un vase ample en khatam doré, une étoile à six branches faite d'étoiles en son cœur : des milliers de triangles, d'hexagones et d'étoiles de fin fil de laiton posés à la main sur un cuivre épais, qui accrochent la lumière.",
+      es: "Un jarrón de cuerpo amplio en khatam dorado, con una estrella de seis puntas hecha de estrellas en su centro: miles de triángulos, hexágonos y estrellas de fino hilo de latón colocados a mano sobre cobre grueso, que atrapan la luz.",
+      ar: "مزهرية ممتلئة القوام من الخاتم الذهبي، تتوسطها نجمة سداسية من نجوم مرصعة: آلاف المثلثات والسداسيات والنجوم من أسلاك النحاس الأصفر الدقيقة، مرصعة يدويًا على نحاس سميك، تلتقط الضوء.",
+      fa: "گلدانی خوش‌اندام از خاتم طلایی که ستاره‌ای شش‌پر از ستاره‌های خاتم در دل آن نشسته است: هزاران مثلث، شش‌ضلعی و ستاره از سیم‌های ظریف برنج که با دست بر مس ضخیم نشانده شده و نور را بازمی‌تاباند."
+    },
+    medium: {
+      en: "Khatam with a high proportion of brass wire, on thick copper",
+      fr: "Khatam riche en fil de laiton, sur cuivre épais",
+      es: "Khatam con alta proporción de hilo de latón, sobre cobre grueso",
+      ar: "خاتم بنسبة عالية من أسلاك النحاس الأصفر على نحاس سميك",
+      fa: "خاتم با میزان بالای سیم برنج بر زیرساخت مس ضخیم"
+    },
+    materialNote: {
+      en: "Unlike traditional khatam, its luminous golden khatam is made by working a high proportion of fine brass wire into a complex geometric mosaic. The thick copper body gives it a stable, lasting foundation. Each minute triangle, hexagon and star, inlaid by hand, adds to an optical effect that plays with the light.",
+      fr: "Son khatam doré et lumineux naît d'une forte proportion de fin fil de laiton intégrée à une mosaïque géométrique complexe. Le corps en cuivre épais lui donne une base stable et durable. Chaque minuscule triangle, hexagone et étoile, incrusté à la main, nourrit un effet optique qui joue avec la lumière.",
+      es: "Su luminoso khatam dorado nace de una alta proporción de fino hilo de latón integrada en un complejo mosaico geométrico. El cuerpo de cobre grueso le da una base estable y duradera. Cada diminuto triángulo, hexágono y estrella, incrustado a mano, suma a un efecto óptico que juega con la luz.",
+      ar: "بخلاف الخاتم التقليدي، يُصنع نمط الخاتم الذهبي المضيء بدمج نسبة عالية من أسلاك النحاس الأصفر الدقيقة في فسيفساء هندسية معقدة. وتوفر قاعدة النحاس السميكة أساسًا مستقرًا ومتينًا يضمن طول عمر هذا الفن الدقيق. كل مثلث صغير وسداسي ونجمة، مرصعة يدويًا، تساهم في تأثير بصري ساحر يتلاعب بالضوء.",
+      fa: "خاتم طلایی و درخشان آن از به‌کارگیری میزان بالای سیم‌های ظریف برنج در موزاییکی هندسی و پیچیده پدید آمده است. زیرساخت مس ضخیم پایه‌ای استوار و ماندگار برای این هنر ظریف فراهم می‌کند. هر مثلث، شش‌ضلعی و ستارهٔ ریز که با دست نشانده شده، جلوه‌ای چشم‌نواز می‌آفریند که با نور بازی می‌کند."
+    },
+    dimensions: {
+      en: "Height 27 cm (10.6 in) · diameter 20 cm (7.9 in)",
+      fr: "Hauteur 27 cm · diamètre 20 cm",
+      es: "Altura 27 cm · diámetro 20 cm",
+      ar: "الارتفاع 27 سم · القطر 20 سم",
+      fa: "ارتفاع ۲۷ سانتی‌متر · قطر ۲۰ سانتی‌متر"
+    },
+    packaging: "",
+    additional: {
+      en: "Design motif: golden khatam pattern, geometric and stellar.\nProvenance: fully documented and verified by ARTRA.",
+      fr: "Motif : khatam doré, géométrique et étoilé.\nProvenance : entièrement documentée et vérifiée par ARTRA.",
+      es: "Motivo: khatam dorado, geométrico y estrellado.\nProcedencia: totalmente documentada y verificada por ARTRA.",
+      ar: "الزخرفة: نمط الخاتم الذهبي (هندسي ونجومي).\nالمصدر والأصالة: موثق بالكامل ومعتمد من ARTRA.",
+      fa: "نقش: خاتم طلایی، هندسی و ستاره‌ای.\nاصالت: به‌طور کامل مستند و تأییدشده از سوی آرترا."
+    },
+    care: {
+      en: "Keep out of direct sun and away from heaters and damp. Dust with a soft brush or a dry cloth; never wash it or use polish or solvents.",
+      fr: "Tenez à l'abri du soleil direct, des radiateurs et de l'humidité. Dépoussiérez au pinceau doux ou au chiffon sec ; ne le lavez jamais et n'utilisez ni produit lustrant ni solvant.",
+      es: "Manténgalo lejos del sol directo, de la calefacción y de la humedad. Quite el polvo con un pincel suave o un paño seco; nunca lo lave ni use abrillantadores o disolventes.",
+      ar: "أبعدها عن أشعة الشمس المباشرة والمدافئ والرطوبة. أزل الغبار بفرشاة ناعمة أو قطعة قماش جافة، ولا تغسلها أبدًا ولا تستخدم مواد التلميع أو المذيبات.",
+      fa: "از آفتاب مستقیم، بخاری و رطوبت دور نگه دارید. با قلم‌موی نرم یا پارچهٔ خشک گردگیری کنید؛ هرگز نشویید و از براق‌کننده یا حلّال استفاده نکنید."
     },
     returns: "",
     updated: ""

@@ -240,3 +240,13 @@ html:lang(ar) .p-statement, html:lang(fa) .p-statement { line-height: 1.7; }
 .is-wide .photo { object-fit: cover; -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
 .p-closeup.has-photo .p-closeup-art.is-wide .photo { object-position: 55% 70%; }
 @media (max-width: 720px) { .p-hero-art.is-photo.is-wide { width: 100vw; margin-top: 30vh; aspect-ratio: 2.4; } }
+
+/* The ARTRA Certified Heritage seal, on the craft's line above a certified piece's name */
+.p-cert { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 8px 10px; margin-inline-start: 16px; vertical-align: middle; }
+.p-cert img { height: 13px; width: auto; }
+.p-cert span { padding: 4px 10px; border: 1px solid rgba(212, 180, 103, .55); color: var(--gold-2); }
+.p-cert a { color: var(--gold); }
+.p-cert a:hover { color: var(--gold-2); }
+@media (max-width: 720px) { .p-cert { margin: 10px 0 0; } }
+/* Additional information may run to several lines */
+.p-accordion .body { white-space: pre-line; }
